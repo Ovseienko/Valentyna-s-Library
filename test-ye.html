@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset="utf-8"><title>test</title><pre id="o">...</pre>
+<script>
+const q='{products(search:"Світло в серпні",pageSize:2){items{name image{url}}}}';
+fetch('https://book-ye.com.ua/graphql?query='+encodeURIComponent(q))
+ .then(r=>r.text()).then(t=>{document.getElementById('o').textContent='OK '+t.slice(0,600)})
+ .catch(e=>{document.getElementById('o').textContent='FAIL '+e});
+</script>
