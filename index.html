@@ -369,6 +369,8 @@
   <div class="tabs" id="tabs-left"></div>
   <div class="drawer-row-label">Права шафа</div>
   <div class="tabs" id="tabs-right"></div>
+  <div class="drawer-row-label" id="label-other">Інші місця</div>
+  <div class="tabs" id="tabs-other"></div>
   <button class="clear-btn" id="clear-filter">Скинути фільтр полиці ×</button>
 </div>
 
@@ -457,18 +459,32 @@ async function loadBooksFromSheet(){
   return true;
 }
 
-const shelfOrder = s => [s[0], parseInt(s.slice(1),10)];
+// Shelves: "L<n>" (left cabinet), "R<n>" (right cabinet), anything else is a
+// separate storage place (e.g. "Металева шафа") shown in its own row.
+const SHELF_RE = /^([LR])(\d+)$/i;
+function shelfKind(s){
+  const m = SHELF_RE.exec(s);
+  return m ? m[1].toUpperCase() : 'other';
+}
+function compareShelves(a, b){
+  if(a===b) return 0;
+  if(a==='—') return 1;
+  if(b==='—') return -1;
+  const rank = {L:0, R:1, other:2};
+  const ka = shelfKind(a), kb = shelfKind(b);
+  if(ka!==kb) return rank[ka]-rank[kb];
+  if(ka==='other') return a.localeCompare(b, 'uk');
+  return parseInt(SHELF_RE.exec(a)[2],10) - parseInt(SHELF_RE.exec(b)[2],10);
+}
 let allShelves = [];
 let leftShelves = [];
 let rightShelves = [];
+let otherShelves = [];
 function recomputeShelves(){
-  allShelves = [...new Set(BOOKS.map(b=>b.shelf).filter(Boolean))]
-    .sort((a,b)=>{
-      const [la,na] = shelfOrder(a), [lb,nb] = shelfOrder(b);
-      return la===lb ? na-nb : la.localeCompare(lb);
-    });
-  leftShelves = allShelves.filter(s=>s.startsWith('L'));
-  rightShelves = allShelves.filter(s=>s.startsWith('R'));
+  allShelves = [...new Set(BOOKS.map(b=>b.shelf).filter(Boolean))].sort(compareShelves);
+  leftShelves = allShelves.filter(s=>shelfKind(s)==='L');
+  rightShelves = allShelves.filter(s=>shelfKind(s)==='R');
+  otherShelves = allShelves.filter(s=>shelfKind(s)==='other');
 }
 
 // vivid spine-like hue per shelf, spread across a rich saturated spectrum
@@ -498,9 +514,14 @@ function renderTabs(){
   };
   const left = document.getElementById('tabs-left');
   const right = document.getElementById('tabs-right');
-  left.innerHTML=''; right.innerHTML='';
+  const other = document.getElementById('tabs-other');
+  left.innerHTML=''; right.innerHTML=''; other.innerHTML='';
   leftShelves.forEach(s=>left.appendChild(mk(s)));
   rightShelves.forEach(s=>right.appendChild(mk(s)));
+  otherShelves.forEach(s=>other.appendChild(mk(s)));
+  const hasOther = otherShelves.length > 0;
+  other.style.display = hasOther ? '' : 'none';
+  document.getElementById('label-other').style.display = hasOther ? '' : 'none';
 }
 
 function normalize(s){ return (s||'').toLowerCase(); }
@@ -625,12 +646,7 @@ function render(){
     groups[key].push(b);
   });
 
-  const orderedKeys = Object.keys(groups).sort((a,b)=>{
-    if(a==='—') return 1;
-    if(b==='—') return -1;
-    const [la,na] = shelfOrder(a), [lb,nb] = shelfOrder(b);
-    return la===lb ? na-nb : la.localeCompare(lb);
-  });
+  const orderedKeys = Object.keys(groups).sort(compareShelves);
 
   const obs = ensureObserver();
 
