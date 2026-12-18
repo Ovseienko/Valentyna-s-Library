@@ -569,7 +569,15 @@ const COVER_OVERRIDES = {
   "Про що ця п'єса?": COVER_BASE + "8/8/884c5bb8-60ae-11f1-91e6-005056b02ec0_a35bead4-6585-11f1-91e6-005056b02ec0.jpg",
   "Садівник і смерть": COVER_BASE + "c/3/c371bbec-ef85-11f0-91d6-005056b02ec0_98b5ea43-efab-11f0-91d6-005056b02ec0.jpg",
   "Дочка часу": COVER_BASE + "6/5/659d737e-e53b-11ef-81b7-005056857596_f6705031-e53d-11ef-81b7-005056857596.jpg",
-  "Випишемо вам кота": COVER_BASE + "6/5/65af094b-6e21-11f1-91e8-005056b02ec0_2e43f18e-7ba4-11f1-91e8-005056b02ec0.jpg"
+  "Випишемо вам кота": COVER_BASE + "6/5/65af094b-6e21-11f1-91e8-005056b02ec0_2e43f18e-7ba4-11f1-91e8-005056b02ec0.jpg",
+  // Open Library (other-language editions where no Ukrainian one was found)
+  "Мешканка Вайлдфелл-Холу": "https://covers.openlibrary.org/b/id/1023552-M.jpg",
+  "Авґуст": "https://covers.openlibrary.org/b/id/746850-M.jpg",
+  "Сліпий вбивця": "https://covers.openlibrary.org/b/id/11041760-M.jpg",
+  "Ангели і насєкомиє": "https://covers.openlibrary.org/b/id/420848-M.jpg",
+  "Любовница французского лейтенанта": "https://covers.openlibrary.org/b/id/188822-M.jpg",
+  "Возможность острова": "https://covers.openlibrary.org/b/id/1054299-M.jpg",
+  "Три товстуни": "https://covers.openlibrary.org/b/id/1659914-M.jpg"
 };
 function normTitle(t){ return (t||'').toLowerCase().replace(/[’ʼ`]/g,"'").replace(/\s+/g,' ').trim(); }
 const COVER_MAP = new Map(Object.entries(COVER_OVERRIDES).map(([k,v])=>[normTitle(k), v]));
