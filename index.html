@@ -656,7 +656,8 @@ function applyCover(coverEl, url){
   const img = document.createElement('img');
   img.src = url;
   img.alt = '';
-  img.loading = 'lazy';
+  img.referrerPolicy = 'no-referrer'; // some shops refuse images requested from other sites
+  // no img.loading='lazy': a detached lazy image is never fetched; the IntersectionObserver already defers loading
   img.onload = ()=>{
     coverEl.innerHTML='';
     coverEl.appendChild(img);
