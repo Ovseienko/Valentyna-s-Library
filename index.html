@@ -695,6 +695,10 @@ function applyCover(coverEl, url){
     coverEl.appendChild(img);
     coverEl.classList.add('has-img');
     coverEl.onclick = ()=> openLightbox(url, coverEl.dataset.title, coverEl.dataset.author);
+    coverEl.setAttribute('role','button');
+    coverEl.tabIndex = 0;
+    coverEl.setAttribute('aria-label', 'Збільшити обкладинку: ' + (coverEl.dataset.title||''));
+    coverEl.onkeydown = e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); coverEl.onclick(); } };
   };
   img.onerror = ()=>{};
 }
