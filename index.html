@@ -324,6 +324,28 @@
     white-space:nowrap;
     height:fit-content;
   }
+  .cover.has-img{ cursor:zoom-in; transition:transform .15s ease, box-shadow .15s ease; }
+  .cover.has-img:hover{ transform:scale(1.06); box-shadow:0 0 0 1px var(--glow), 0 4px 14px rgba(0,0,0,0.5); }
+
+  .lightbox{
+    position:fixed; inset:0; z-index:100;
+    background:rgba(8,7,10,0.88);
+    backdrop-filter:blur(4px);
+    display:none; flex-direction:column; align-items:center; justify-content:center;
+    padding:24px; cursor:zoom-out;
+  }
+  .lightbox.open{ display:flex; }
+  .lightbox figure{ margin:0; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .lightbox img{
+    max-width:min(90vw, 520px); max-height:78vh;
+    border-radius:6px;
+    box-shadow:0 0 0 1px var(--frame-light), 0 20px 60px rgba(0,0,0,0.7), 0 0 50px -10px rgba(255,180,84,0.35);
+  }
+  .lightbox figcaption{ text-align:center; display:flex; flex-direction:column; gap:4px; }
+  .lb-title{ font-family:'Fraunces', serif; font-size:20px; color:var(--ink); }
+  .lb-author{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink-soft); }
+  .lb-hint{ position:absolute; bottom:18px; font-family:'JetBrains Mono', monospace; font-size:10px; color:var(--ink-dim); letter-spacing:.08em; }
+
   .empty-state{
     text-align:center;
     padding:70px 20px;
@@ -392,6 +414,14 @@
   </div>
   <div id="results"></div>
 </main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Обкладинка">
+  <figure>
+    <img alt="">
+    <figcaption><span class="lb-title"></span><span class="lb-author"></span></figcaption>
+  </figure>
+  <div class="lb-hint">клацни будь-де або Esc, щоб закрити</div>
+</div>
 
 <footer>Дані оновлюються автоматично з Google Таблиці · обкладинки: Google Books / openlibrary.org</footer>
 
@@ -656,16 +686,36 @@ async function loadCover(coverEl){
 function applyCover(coverEl, url){
   if(!url) return;
   const img = document.createElement('img');
-  img.src = url;
-  img.alt = '';
   img.referrerPolicy = 'no-referrer'; // some shops refuse images requested from other sites
+  img.alt = '';
+  img.src = url;
   // no img.loading='lazy': a detached lazy image is never fetched; the IntersectionObserver already defers loading
   img.onload = ()=>{
     coverEl.innerHTML='';
     coverEl.appendChild(img);
+    coverEl.classList.add('has-img');
+    coverEl.onclick = ()=> openLightbox(url, coverEl.dataset.title, coverEl.dataset.author);
   };
   img.onerror = ()=>{};
 }
+
+// ---- enlarged cover view ----
+function largeCoverUrl(url){
+  return url
+    .replace(/-M\.jpg$/, '-L.jpg')                 // Open Library
+    .replace(/zoom=\d/, 'zoom=3');                  // Google Books
+}
+function openLightbox(url, title, author){
+  const box = document.getElementById('lightbox');
+  const img = box.querySelector('img');
+  img.referrerPolicy = 'no-referrer';
+  img.onerror = ()=>{ if(img.src !== url) img.src = url; }; // fall back to the small version
+  img.src = largeCoverUrl(url);
+  box.querySelector('.lb-title').textContent = title || '';
+  box.querySelector('.lb-author').textContent = author || '';
+  box.classList.add('open');
+}
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
 
 function render(){
   renderTabs();
@@ -750,6 +800,8 @@ function render(){
   });
 }
 
+document.getElementById('lightbox').addEventListener('click', closeLightbox);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeLightbox(); });
 document.getElementById('search').addEventListener('input', (e)=>{
   query = e.target.value;
   render();
