@@ -84,6 +84,17 @@
     color:var(--ink-dim);
     letter-spacing:.04em;
   }
+  .stat.clickable{
+    cursor:pointer;
+    background:none;
+    border:1px solid transparent;
+    border-radius:6px;
+    padding:4px 10px;
+    margin:-5px -11px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .stat.clickable:hover{border-color:var(--frame-light); color:var(--ink-soft);}
+  .stat.clickable.active{border-color:var(--violet); color:var(--violet);}
   .stat b{
     color:var(--glow);
     font-size:19px;
@@ -354,7 +365,7 @@
   <div class="stats-row">
     <div class="stat"><b id="stat-total">0</b>книг</div>
     <div class="stat"><b id="stat-shelves">0</b>полиць</div>
-    <div class="stat"><b id="stat-borrowed">0</b>у когось</div>
+    <button type="button" class="stat clickable" id="stat-borrowed-btn" title="Показати книги, які зараз у когось"><b id="stat-borrowed">0</b>у когось</button>
   </div>
   <div class="light-strip"></div>
 </header>
@@ -371,7 +382,7 @@
   <div class="tabs" id="tabs-right"></div>
   <div class="drawer-row-label" id="label-other">Інші місця</div>
   <div class="tabs" id="tabs-other"></div>
-  <button class="clear-btn" id="clear-filter">Скинути фільтр полиці ×</button>
+  <button class="clear-btn" id="clear-filter">Скинути фільтри ×</button>
 </div>
 
 <main>
@@ -500,6 +511,7 @@ function shelfColor(shelf, sat=72, light=58){
 
 let activeShelf = null;
 let query = '';
+let borrowedOnly = false; // show only books that are lent to someone (have a comment)
 
 function shelfCount(s){ return BOOKS.filter(b=>b.shelf===s).length; }
 
@@ -529,6 +541,7 @@ function normalize(s){ return (s||'').toLowerCase(); }
 function filteredBooks(){
   let list = BOOKS;
   if(activeShelf) list = list.filter(b=>b.shelf===activeShelf);
+  if(borrowedOnly) list = list.filter(b=>b.comment);
   if(query.trim()){
     const q = normalize(query);
     list = list.filter(b =>
@@ -630,7 +643,11 @@ function render(){
   const n = list.length;
   const word = (n%10===1 && n%100!==11) ? ' книга' : ((n%10>=2 && n%10<=4 && (n%100<10||n%100>=20)) ? ' книги' : ' книг');
   countEl.textContent = n + word;
-  filterEl.textContent = activeShelf ? ('полиця ' + activeShelf) : '';
+  const filters = [];
+  if(activeShelf) filters.push('полиця ' + activeShelf);
+  if(borrowedOnly) filters.push('у когось');
+  filterEl.textContent = filters.join(' · ');
+  document.getElementById('stat-borrowed-btn').classList.toggle('active', borrowedOnly);
 
   results.innerHTML = '';
 
@@ -705,7 +722,14 @@ document.getElementById('search').addEventListener('input', (e)=>{
 });
 document.getElementById('clear-filter').addEventListener('click', ()=>{
   activeShelf = null;
+  borrowedOnly = false;
   render();
+});
+document.getElementById('stat-borrowed-btn').addEventListener('click', ()=>{
+  borrowedOnly = !borrowedOnly;
+  if(borrowedOnly) activeShelf = null;
+  render();
+  if(borrowedOnly) document.querySelector('main').scrollIntoView({behavior:'smooth'});
 });
 
 async function init(){
