@@ -203,6 +203,7 @@ const COVER_OVERRIDES = {
   "Листи з холодного краю": COVER_BASE + "a/a/aa25c01f-eae2-11ef-81b7-005056857596_1f3255f9-eae3-11ef-81b7-005056857596.jpg",
   "Шахрайство": COVER_BASE + "b/3/b385ba25-2f5f-11f1-91df-005056b02ec0_1fe7f95c-2f61-11f1-91df-005056b02ec0.jpg",
   "Зейді Сміт": COVER_BASE + "b/3/b385ba25-2f5f-11f1-91df-005056b02ec0_1fe7f95c-2f61-11f1-91df-005056b02ec0.jpg",
+  "The Fraud": COVER_BASE + "b/3/b385ba25-2f5f-11f1-91df-005056b02ec0_1fe7f95c-2f61-11f1-91df-005056b02ec0.jpg",
   "Квітнева відьма": COVER_BASE + "4/d/4d944aad-b981-11eb-814a-0050568ef5e6_8edeb9bd-b983-11eb-814a-0050568ef5e6.jpg",
   "Сімнадцятирічний": COVER_BASE + "c/c/cce277f4-2980-11f0-81bb-005056857596_906d2e8d-2a63-11f0-81bb-005056857596.jpg",
   "Клоун Шалімар": COVER_BASE + "a/3/a37c6376-9829-11ef-81b3-005056857596_e04900e7-9829-11ef-81b3-005056857596.jpg",
