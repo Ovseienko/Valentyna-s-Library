@@ -2,61 +2,26 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Бібліотека Валентини — каталог</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бібліотека Валентини</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Playfair:ital,opsz,wght@0,5..1200,400;1,5..1200,400&family=Oswald:wght@500&family=Rubik:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=20261224">
 </head>
 <body>
-
 <header>
-  <div class="eyebrow">Домашній архів · картотека</div>
-  <h1>Бібліотека</h1>
-  <div class="subtitle">каталог книг за полицями</div>
-  <div class="stats-row">
-    <div class="stat"><b id="stat-total">0</b>книг</div>
-    <div class="stat"><b id="stat-shelves">0</b>полиць</div>
-    <button type="button" class="stat clickable" id="stat-borrowed-btn" title="Показати книги, які зараз у когось"><b id="stat-borrowed">0</b>у когось</button>
-  </div>
-  <div class="light-strip"></div>
+  <b>Бібліотека Валентини</b>
+  <span id="total"></span>
+  <button type="button" id="lent" aria-pressed="false" hidden></button>
+  <label class="find">Пошук <input id="q" type="search" placeholder="назва, автор, коментар" autocomplete="off"></label>
 </header>
-
-<div class="controls">
-  <div class="search-wrap">
-    <label for="search">Пошук</label>
-    <input id="search" type="text" placeholder="автор, назва або коментар…" autocomplete="off">
-  </div>
-
-  <div class="drawer-row-label">Ліва шафа</div>
-  <div class="tabs" id="tabs-left"></div>
-  <div class="drawer-row-label">Права шафа</div>
-  <div class="tabs" id="tabs-right"></div>
-  <div class="drawer-row-label" id="label-other">Інші місця</div>
-  <div class="tabs" id="tabs-other"></div>
-  <button class="clear-btn" id="clear-filter">Скинути фільтри ×</button>
-</div>
-
-<main>
-  <div class="result-meta">
-    <span id="result-count">—</span>
-    <span class="active-filter" id="active-filter"></span>
-  </div>
-  <div id="results"></div>
-</main>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-label="Обкладинка">
-  <figure>
-    <img alt="">
-    <figcaption><span class="lb-title"></span><span class="lb-author"></span></figcaption>
-  </figure>
-  <div class="lb-hint">клацни будь-де або Esc, щоб закрити</div>
-</div>
-
-<footer>Дані оновлюються автоматично з Google Таблиці · обкладинки: Google Books / openlibrary.org</footer>
-
-<script src="js/covers.js"></script>
-<script src="js/app.js"></script>
+<nav id="shelves" aria-label="Полиці"></nav>
+<section class="now" aria-live="polite"><h1 id="t">Відкриваю бібліотеку</h1><p id="a"></p><p id="c"></p></section>
+<div class="stage"><div class="board"></div><div class="rail" id="rail"><div class="row" id="row"></div></div></div>
+<footer><button type="button" id="prev" aria-label="Попередня книжка">←</button><span id="n"></span><button type="button" id="next" aria-label="Наступна книжка">→</button></footer>
+<script src="js/covers.js?v=20261224"></script>
+<script src="js/spines.js?v=20261224"></script>
+<script src="js/app.js?v=20261224"></script>
 </body>
 </html>
