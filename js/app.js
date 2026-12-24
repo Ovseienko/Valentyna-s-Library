@@ -158,7 +158,7 @@ function size(){
     const need = () => [...o.sp.children].reduce((n, e) => n + e.offsetHeight, 14);
     while(f > 7 && need() > H*.86) o.sp.style.fontSize = (f -= .5)+'px';
     f = D*.17; o.co.style.fontSize = f+'px';
-    while(f > 10 && (o.co.scrollWidth > D || o.co.scrollHeight > H)) o.co.style.fontSize = (f -= 1)+'px';
+    while(f > 10 && (o.co.scrollWidth > D+1 || o.co.scrollHeight > H+1)) o.co.style.fontSize = (f -= 1)+'px';
     o.x.querySelectorAll('img').forEach(fit);
     pose(i);
   });
