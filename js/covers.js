@@ -571,6 +571,7 @@ const COVER_OVERRIDES = {
   "Принципи": GOODREADS_BASE + "1575278228i/49049967.jpg",
   "Життя за життям": GOODREADS_BASE + "1523898540i/39863793.jpg",
   "У власній лізі": GOODREADS_BASE + "1784901171i/255861482.jpg",
+  "Кіно дикого степу": "https://ireland.apollo.olxcdn.com/v1/files/o6tz9ylxab91-UA/image",
   // <<< Інші полиці
   // Open Library (other-language editions where no Ukrainian one was found)
   "Мешканка Вайлдфелл-Холу": "https://covers.openlibrary.org/b/id/1023552-M.jpg",
