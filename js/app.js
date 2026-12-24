@@ -47,7 +47,7 @@ function csvToBooks(text){
 }
 
 /* ---------- полиці: ліва шафа, права шафа, решта ---------- */
-const place = s => { const m = /^([LR])(\d+)$/i.exec(s); return m ? [m[1].toUpperCase() === 'L' ? 0 : 1, +m[2]] : [2, 0]; };
+const place = s => { const m = /^([LR])(\d+)$/i.exec(s); return m && +m[2] ? [m[1].toUpperCase() === 'L' ? 0 : 1, +m[2]] : [2, m ? 1 : 0]; }; // L0 не основна: стоїть у кінці, сайт відкривається з L1
 const byPlace = (x, y) => { const a = place(x), b = place(y); return a[0]-b[0] || a[1]-b[1] || x.localeCompare(y, 'uk'); };
 
 /* ---------- вигляд книжки ---------- */
