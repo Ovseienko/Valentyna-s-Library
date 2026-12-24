@@ -588,8 +588,8 @@ const COVER_OVERRIDES = {
   // <<< Інші полиці
   // Open Library (other-language editions where no Ukrainian one was found)
   "Мешканка Вайлдфелл-Холу": "https://covers.openlibrary.org/b/id/1023552-M.jpg",
-  "Авґуст": "https://covers.openlibrary.org/b/id/746850-M.jpg",
-  "Сліпий вбивця": "https://covers.openlibrary.org/b/id/11041760-M.jpg",
+  "Авґуст": "https://static.yakaboo.ua/media/cloudflare/product/webp/600x840/8/6/866030_front.jpg",
+  "Сліпий вбивця": "https://static.yakaboo.ua/media/cloudflare/product/webp/600x840/3/_/3_225_39.jpg",
   "Ангели і насєкомиє": "https://covers.openlibrary.org/b/id/420848-M.jpg",
   "Любовница французского лейтенанта": "https://covers.openlibrary.org/b/id/188822-M.jpg",
   "Возможность острова": "https://covers.openlibrary.org/b/id/1054299-M.jpg",
