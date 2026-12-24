@@ -214,7 +214,7 @@ async function loadCover(coverEl){
     return;
   }
   if(!title){ coverCache.set(key, null); return; }
-  const manual = COVER_MAP.get(normTitle(title));
+  const manual = COVER_MAP.get(normTitle(title + ' | ' + author)) || COVER_MAP.get(normTitle(title));
   if(manual){ coverCache.set(key, manual); applyCover(coverEl, manual); return; }
 
   let coverUrl = await tryGoogleBooks(title, author);
