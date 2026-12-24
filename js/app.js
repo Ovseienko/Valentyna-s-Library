@@ -66,7 +66,7 @@ function dress(b){
   b.h = 194 + n % 20; b.w = 126 + (n >>> 5) % 15; b.d = 18 + (n >>> 9) % 16; b.f = (n >>> 13) % 3;
   [b.bg, b.ink] = PAINT[(n >>> 16) % PAINT.length]; b.v = (n >>> 20) % 5;
   if(!url) return;
-  b.u = url;
+  b.u = url.replace(/(openlibrary\.org\/.*)-[SM]\.jpg$/, '$1-L.jpg'); // -M завширшки лише 180 пікселів
   const g = SPINES[url.split('/').pop().replace(/\.\w+$/, '')];
   if(g){
     b.bg = g[1]; b.ink = light(b.bg) ? '#1d1b19' : '#fbf8f2';

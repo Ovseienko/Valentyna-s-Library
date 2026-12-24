@@ -333,7 +333,7 @@ const COVER_OVERRIDES = {
   "Переговори з дельфінами": GOODREADS_BASE + "1681451765i/119359403.jpg",
   "Несподівана радість тверезості": GOODREADS_BASE + "1610631071i/56665301.jpg",
   "Історія України-Русі": COVER_BASE + "f/a/fa59ffa7-dd8e-11eb-8150-0050568ef5e6_c3f58751-dd93-11eb-8150-0050568ef5e6.jpg",
-  "Обмірювання світу": GOODREADS_BASE + "1399107836i/22033783.jpg",
+  "Обмірювання світу": "https://static.yakaboo.ua/media/cloudflare/product/webp/600x840/i/m/img300_28.jpg",
   "Морг": COVER_BASE + "9/5/9558fea9-937c-11ea-8136-000c29ae1566_894c7a95-937d-11ea-8136-000c29ae1566.jpg",
   "Портрет мужчини в красном": "https://fantlab.ru/images/editions/big/281592",
   "Метелики на шпильках / Повнолітні діти": COVER_BASE + "3/2/3296c5a1-19a8-11ee-8187-00505684ea69_8f299a77-36c5-11ee-8187-00505684ea69.jpg",
