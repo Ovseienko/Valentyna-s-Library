@@ -72,5 +72,5 @@ footer button:hover{background:var(--ink);color:#fff}
 footer button:focus-visible{outline:3px solid #6d8fc0;outline-offset:2px}
 #n{min-width:9ch;text-align:center}
 @media(max-height:800px){header{padding:4px 0}.now{min-height:170px;padding-top:16px}.now h1{font-size:44px}.now h1.long{font-size:36px}}
-@media(max-width:640px){header{margin:0 16px}.find,.find input{width:100%;max-width:none}nav{margin:0 16px}.now{margin:0 16px;min-height:176px}header b{margin-right:auto}#total{display:none}#lent{margin-left:auto}.now h1{font-size:36px}.now h1.long{font-size:28px}}
+@media(max-width:640px){header{margin:0 16px}.find,.find input{width:100%;max-width:none}nav{margin:0 16px}.now{margin:0 16px;min-height:176px}header b{margin-right:auto}#total{display:none}header{column-gap:12px}header b{font-size:14px}#lent{font-size:13px}#lent{margin-left:auto}.now h1{font-size:36px}.now h1.long{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

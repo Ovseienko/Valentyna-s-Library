@@ -127,6 +127,7 @@ function build(b, i){
   s.onclick = () => pick(open === i ? -1 : i);
   s.onmouseenter = () => { o.over = true; pose(i); };
   s.onmouseleave = () => { o.over = false; pose(i); };
+  s.ontransitionend = e => { if(e.propertyName === 'width' && open === i) centre(i, true); }; // ряд уже повної ширини
   row.append(s); seen.observe(s);
   return o;
 }
